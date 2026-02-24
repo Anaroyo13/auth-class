@@ -11,6 +11,8 @@ class SessionsController < ApplicationController
     if @user != nil #user exists
     # 3. if they know their password -> login is successful
     if   BCrypt::Password.new(@user["password"]) == params["password"]
+      cookies ["zebra"] = "giraffe"
+      session["user_id"] = @user["id"]
       flash["notice"] = "Welcome."
       redirect_to"/companies"
     else
